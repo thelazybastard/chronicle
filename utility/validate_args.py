@@ -28,4 +28,20 @@ def list(arg):
 
 def pick(arg):
     """Validate pick argument"""
-    return len(arg) == 3
+    if len(arg) != 3:
+        return False
+
+    type = ["movie", "show"]
+
+    if arg[0] not in type:
+        return False
+
+    if arg[1] in type or arg[2] in type:
+        return False
+
+    try:
+        int(arg[2])
+    except ValueError:
+        return False
+
+    return True
