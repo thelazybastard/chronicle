@@ -1,6 +1,7 @@
 from utility.validate_args import validate_args, add, remove, list
 
 def test_validate_args():
+    """Test validate args func"""
     args = [
         ["add", "cars"],
         ["list"],
@@ -14,7 +15,9 @@ def test_validate_args():
     assert validate_args(args[3]) == remove(args[3][1:])
     assert validate_args(args[4]) == False
 
+
 def test_validate_add():
+    """Test add function"""
     args_add = [
         [],
         ["cars"],
@@ -25,7 +28,9 @@ def test_validate_add():
     assert add(args_add[1]) == True
     assert add(args_add[2]) == False
 
+
 def test_remove():
+    """Test remove function"""
     args = [
         [],
         ["cars"],
@@ -36,14 +41,17 @@ def test_remove():
     assert remove(args[1]) == True
     assert remove(args[2]) == False
 
+
 def test_list():
+    """Test list function"""
     args = [
         [],
         ["movies"],
         ["shows"],
         ["all"],
         ["cars", "foo"],
-        ["cars"]
+        ["cars"],
+        ["shows", "movies"]
     ]
     
     assert list(args[0]) == False
@@ -52,3 +60,7 @@ def test_list():
     assert list(args[3]) == True
     assert list(args[4]) == False
     assert list(args[5]) == False
+    assert list(args[6]) == False
+
+
+

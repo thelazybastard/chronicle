@@ -15,13 +15,17 @@ def validate_args(args):
     
 
 def add(arg):
+    """Validates add argument"""
     return len(arg) == 1
 
 def remove(arg):
+    """Validates remove argument"""
     return len(arg) == 1
 
 def list(arg):
-    return arg[0] in ["movies", "shows", "all"] if arg else False
+    """Validate list argument"""
+    return arg[0] in ["movies", "shows", "all"] if arg and len(arg) == 1 else False
 
 def pick(arg):
+    """Validate pick argument"""
     return len(arg) == 3
