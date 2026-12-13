@@ -1,4 +1,4 @@
-from utility.validate_args import validate_args, add, remove, list
+from utility.validate_args import validate_args, add, list, remove, pick
 
 def test_validate_args():
     """Test validate args func"""
@@ -61,6 +61,22 @@ def test_list():
     assert list(args[4]) == False
     assert list(args[5]) == False
     assert list(args[6]) == False
+
+
+def test_pick():
+    args = [
+        ["movie", "horror", "104"],
+        ["book", "horror", "200"],
+        ["show"],
+        ["movie", "show"],
+        ["movie", "horror", "show"],
+    ]
+
+    assert pick(args[0]) == True
+    assert pick(args[1]) == False
+    assert pick(args[2]) == False
+    assert pick(args[3]) == False
+    assert pick(args[4]) == False
 
 
 

@@ -24,7 +24,7 @@ def remove(arg):
 
 def list(arg):
     """Validate list argument"""
-    return arg[0] in ["movies", "shows", "all"] if arg and len(arg) == 1 else False
+    return len(arg) == 1 and arg[0] in ["movies", "shows", "all"]
 
 def pick(arg):
     """Validate pick argument"""
