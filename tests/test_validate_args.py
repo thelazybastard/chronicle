@@ -1,4 +1,11 @@
-from chronicle.utility.validate_args import add, list_a, pick, remove, validate_args
+from chronicle.utility.validate_args import (
+    add,
+    list_a,
+    mark,
+    pick,
+    remove,
+    validate_args,
+)
 
 
 def test_validate_args():
@@ -79,5 +86,17 @@ def test_pick():
     assert pick(args[3]) == False
     assert pick(args[4]) == False
 
+def test_mark():
+    args = [
+        ["cars", "9.5"],
+        ["cars", "9.5", "terrific movie loved every second of it"],
+        ["cars"],
+        ["cars", "terrific movie"]
+    ]
+
+    assert mark(args[0]) == True
+    assert mark(args[1]) == True
+    assert mark(args[2]) == False
+    assert mark(args[3]) == False
 
 

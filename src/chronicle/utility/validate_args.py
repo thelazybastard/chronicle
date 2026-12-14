@@ -7,6 +7,7 @@ def validate_args(args: list[str]) -> bool:
         "remove": remove(additional_args),
         "list": list_a(additional_args),
         "pick": pick(additional_args),
+        "mark": mark(additional_args),
     }
 
     try:
@@ -46,3 +47,16 @@ def pick(arg: list[str]) -> bool:
         return False
 
     return True
+
+def mark(arg: list[str]) -> bool:
+    length = len(arg)
+
+    if length < 2 or length > 3:
+        return False
+
+    try:
+        float(arg[1])
+    except ValueError:
+        return False
+    else:
+        return True
