@@ -1,6 +1,7 @@
 import sys
 
-from utility import validate_args
+from chronicle.utility import validate_args
+
 
 def main():
     if not validate_args.validate_args(sys.argv[1:]):

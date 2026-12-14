@@ -1,4 +1,5 @@
-from utility.validate_args import validate_args, add, list, remove, pick
+from chronicle.utility.validate_args import add, list, pick, remove, validate_args
+
 
 def test_validate_args():
     """Test validate args func"""

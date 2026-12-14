@@ -1,5 +1,5 @@
 def validate_args(args):
-    """picks function and returns value"""
+    """picks function and returns values"""
     additional_args = args[1:]
 
     accepted_args = {
