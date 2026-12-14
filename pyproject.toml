@@ -1,7 +1,7 @@
 [project]
 name = "chronicle"
 version = "0.1.0"
-description = "Add your description here"
+description = "Chronicle is a movie and TV show tracker that allows you to keep up with new releases, get recommendations, rate books, wishlist them, and many more"
 readme = "README.md"
 authors = [
     { name = "thelazybastard", email = "monishgiani@gmail.com" }

@@ -8,6 +8,9 @@ def validate_args(args: list[str]) -> bool:
         "list": list_a(additional_args),
         "pick": pick(additional_args),
         "mark": mark(additional_args),
+        "describe": describe(additional_args),
+        "export": import_and_export(additional_args),
+        "import": import_and_export(additional_args),
     }
 
     try:
