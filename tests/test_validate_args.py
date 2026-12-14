@@ -1,4 +1,4 @@
-from chronicle.utility.validate_args import add, list, pick, remove, validate_args
+from chronicle.utility.validate_args import add, list_a, pick, remove, validate_args
 
 
 def test_validate_args():
@@ -12,7 +12,7 @@ def test_validate_args():
     ]
     
     assert validate_args(args[0]) == add(args[0][1:])
-    assert validate_args(args[1]) == list(args[1][1:])
+    assert validate_args(args[1]) == list_a(args[1][1:])
     assert validate_args(args[3]) == remove(args[3][1:])
     assert validate_args(args[4]) == False
 
@@ -43,7 +43,7 @@ def test_remove():
     assert remove(args[2]) == False
 
 
-def test_list():
+def test_list_a():
     """Test list function"""
     args = [
         [],
@@ -55,13 +55,13 @@ def test_list():
         ["shows", "movies"]
     ]
     
-    assert list(args[0]) == False
-    assert list(args[1]) == True
-    assert list(args[2]) == True
-    assert list(args[3]) == True
-    assert list(args[4]) == False
-    assert list(args[5]) == False
-    assert list(args[6]) == False
+    assert list_a(args[0]) == False
+    assert list_a(args[1]) == True
+    assert list_a(args[2]) == True
+    assert list_a(args[3]) == True
+    assert list_a(args[4]) == False
+    assert list_a(args[5]) == False
+    assert list_a(args[6]) == False
 
 
 def test_pick():
