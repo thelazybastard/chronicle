@@ -5,6 +5,7 @@ from chronicle.utility.validate_args import (
     pick,
     remove,
     validate_args,
+    describe,
 )
 
 
@@ -98,5 +99,16 @@ def test_mark():
     assert mark(args[1]) == True
     assert mark(args[2]) == False
     assert mark(args[3]) == False
+
+def test_describe():
+    args = [
+        ["independance day"],
+        ["cars", "cars 2"],
+        ["90"],
+    ]
+
+    assert describe(args[0]) == True
+    assert describe(args[1]) == False
+    assert describe(args[2]) == True
 
 

@@ -60,3 +60,6 @@ def mark(arg: list[str]) -> bool:
         return False
     else:
         return True
+
+def describe(arg: list[str]) -> bool:
+    return len(arg) == 1
