@@ -5,7 +5,7 @@ from chronicle.utility.validate_args import (
     pick,
     remove,
     validate_args,
-    describe,
+    describe, import_and_export,
 )
 
 
@@ -111,4 +111,14 @@ def test_describe():
     assert describe(args[1]) == False
     assert describe(args[2]) == True
 
+def test_import_and_export():
+    args = [
+        ["import", "chronicle.json"],
+        ["export", "csv"],
+        ["import"]
+    ]
+
+    assert import_and_export(args[0]) == True
+    assert import_and_export(args[1]) == True
+    assert import_and_export(args[2]) == False
 

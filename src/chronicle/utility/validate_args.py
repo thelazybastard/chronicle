@@ -63,3 +63,6 @@ def mark(arg: list[str]) -> bool:
 
 def describe(arg: list[str]) -> bool:
     return len(arg) == 1
+
+def import_and_export(arg: list[str]) -> bool:
+    return len(arg) == 2
