@@ -1,6 +1,7 @@
 import pygame
 
 def main():
+    """Main game loop and initialization"""
     pygame.init()
     
     screen = pygame.display.set_mode((1280, 720))
