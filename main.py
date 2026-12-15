@@ -1,4 +1,5 @@
 import pygame
+import player
 
 def main():
     """Main game loop and initialization"""
@@ -7,7 +8,9 @@ def main():
     screen = pygame.display.set_mode((1280, 720))
     clock = pygame.time.Clock()
     running = True
-    dt = 0
+    dt = clock.tick(60) / 1000
+
+    player_char = player.Player(dt)
     
     while running:
         for event in pygame.event.get():
@@ -15,6 +18,8 @@ def main():
                 running = False
 
         screen.fill("white")
+
+        pygame.draw.rect(screen, "black", player_char.display_player())
 
         pygame.display.flip()
 
