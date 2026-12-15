@@ -21,6 +21,8 @@ def main():
 
         pygame.draw.rect(screen, "black", player_char.display_player())
 
+        player_char.move_player()
+
         pygame.display.flip()
 
         dt = clock.tick(60) / 1000
