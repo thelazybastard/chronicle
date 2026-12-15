@@ -1,9 +1,0 @@
-TODO:
-- add movies or shows to SQLITE3 db
-- remove movies or shows from SQLITE3 db
-- list movies or shows in backlog
-- mark movies or shows as complete, in progress or not started
-- pick and give reccomendations for movies or shows based on command line args such as movie length mood etc
-- describe movies or shows in detail with overview ratings etc etc
-- export current backlog as JSON or CSV
-- import current backlog as JSON or CSV and overrite current db
