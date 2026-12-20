@@ -39,14 +39,14 @@ class Player(pygame.sprite.Sprite):
         if self.frames_index >= frames_length:
             self.frames_index = 0
 
-        if self.xstate == PlayerState.MOVING_RIGHT:
+        if self.xstate == PlayerState.MOVING_LEFT:
             self.image = self.frames[int(self.frames_index)]
             if self.rect is not None:
                 self.rect = self.image.get_frect(center = self.rect.center)
             self.mask = pygame.mask.from_surface(self.image)
 
-        if self.xstate == PlayerState.MOVING_LEFT:
-            self.image = pygame.transform.invert(self.frames[int(self.frames_index)])
+        if self.xstate == PlayerState.MOVING_RIGHT:
+            self.image = pygame.transform.flip(self.frames[int(self.frames_index)], True, False)
             if self.rect is not None:
                 self.rect = self.image.get_frect(center = self.rect.center)
             self.mask = pygame.mask.from_surface(self.image)
@@ -59,8 +59,10 @@ class Player(pygame.sprite.Sprite):
         self.direction.y = int(keys[pygame.K_s]) - int(keys[pygame.K_w])
         self.direction = self.direction.normalize() if self.direction else self.direction
 
-        # if not int(self.direction.x):
-        #     self.xstate = PlayerState.MOVING_LEFT
+        if self.direction.x < 0:
+            self.xstate = PlayerState.MOVING_LEFT
+        if self.direction.x > 0:
+            self.xstate = PlayerState.MOVING_RIGHT
 
         if self.rect is not None:
             self.rect.center += self.direction * self.speed * dt

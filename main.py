@@ -9,6 +9,7 @@ class Chronicle:
         self.SCREEN_HEIGHT = 720
         self.screen = pygame.display.set_mode((self.SCREEN_WIDTH, self.SCREEN_HEIGHT))
         self.clock = pygame.time.Clock()
+
         self.running = True
         self.dt = 0
 
@@ -61,7 +62,7 @@ class Chronicle:
         frame_height = spritesheet.get_height()
 
         current_frame = 0
-        
+
 
         frames = []
 
@@ -69,7 +70,7 @@ class Chronicle:
             frame = spritesheet.subsurface(
                 pygame.FRect(current_frame + i * frame_length, 0, frame_length, frame_height)
             )
-            frames.append(frame)
+            frames.append(pygame.transform.scale(frame, (200,200)))
             
 
         return frames
