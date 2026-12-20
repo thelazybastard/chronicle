@@ -1,34 +1,50 @@
 import pygame
+
 import player
 
-def main():
-    """Main game loop and initialization"""
-    pygame.init()
-    
-    screen = pygame.display.set_mode((1280, 720))
-    clock = pygame.time.Clock()
-    running = True
-    dt = clock.tick(60) / 1000
+class Chronicle:
+    def __init__(self):
+        pygame.init()
+        self.SCREEN_WIDTH = 1280
+        self.SCREEN_HEIGHT = 720
+        self.screen = pygame.display.set_mode((self.SCREEN_WIDTH, self.SCREEN_HEIGHT))
+        self.clock = pygame.time.Clock()
+        self.running = True
+        self.dt = 0
 
-    player_char = player.Player(dt)
-    
-    while running:
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                running = False
 
-        screen.fill("white")
+    def run(self):
+        self.update()
 
-        pygame.draw.rect(screen, "black", player_char.display_player())
 
-        player_char.move_player()
+    def quit(self):
+        pygame.quit()
+
+
+    def update(self):
+
+        while self.running:
+            self.dt = self.clock.tick() / 1000
+
+            self._check_events()
+
+            self.draw()
+
+    def draw(self):
+        self.screen.fill("white")
+
+
 
         pygame.display.flip()
 
-        dt = clock.tick(60) / 1000
-    
-    pygame.quit()
+
+    def _check_events(self):
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                self.running = False
 
 
 if __name__ == "__main__":
-    main()
+    game = Chronicle()
+    game.run()
+    game.quit()
