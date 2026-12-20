@@ -66,7 +66,7 @@ class Chronicle:
 
         for i in range(frame_count):
             frame = spritesheet.subsurface(
-                pygame.FRect(current_frame + i * frame_length, frame_height, frame_length, frame_height)
+                pygame.FRect(current_frame + i * frame_length, 0, frame_length, frame_height)
             )
             frames.append(frame)
 
