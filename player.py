@@ -1,4 +1,13 @@
+import enum
+
 import pygame
+
+class PlayerState(enum.Enum):
+    IDLE = 0
+    MOVING_LEFT = 1
+    MOVING_RIGHT = 2
+    MOVING_UP = 3
+    MOVING_DOWN = 4
 
 class Player(pygame.sprite.Sprite):
     def __init__(self, groups, frames, screen_width, screen_height):
@@ -14,6 +23,7 @@ class Player(pygame.sprite.Sprite):
         self.health = 100
         self.is_alive = True
         self.damage = 0
+        self.state = PlayerState.IDLE
 
         self.speed = 300
 
