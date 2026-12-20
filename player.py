@@ -14,6 +14,7 @@ class Player(pygame.sprite.Sprite):
         super().__init__(groups)
         self.frames = frames
         self.frames_index = 0
+        self.animation_speed = 5
 
         self.image = self.frames[self.frames_index]
         self.rect = self.image.get_frect(center = (screen_width / 2, screen_height / 2))
@@ -22,10 +23,33 @@ class Player(pygame.sprite.Sprite):
         self.health = 100
         self.is_alive = True
         self.damage = 0
-        self.state = PlayerState.IDLE
+        self.xstate = PlayerState.MOVING_RIGHT
+        self.ystate = PlayerState.IDLE
 
         self.speed = 300
 
 
     def update(self, dt):
-        pass
+        self._play_animation(dt)
+
+
+    def _play_animation(self, dt):
+        frames_length = len(self.frames)
+
+        self.frames_index += self.animation_speed * dt
+        if self.frames_index >= frames_length:
+            self.frames_index = 0
+
+        if self.xstate == PlayerState.MOVING_RIGHT:
+            self.image = self.frames[int(self.frames_index)]
+            if self.rect is not None:
+                self.rect = self.image.get_frect(center = self.rect.center)
+            self.mask = pygame.mask.from_surface(self.image)
+
+        if self.xstate == PlayerState.MOVING_LEFT:
+            self.image = pygame.transform.invert(self.frames[int(self.frames_index)])
+            if self.rect is not None:
+                self.rect = self.image.get_frect(center = self.rect.center)
+            self.mask = pygame.mask.from_surface(self.image)
+
+
