@@ -1,6 +1,9 @@
+import random
+
 import pygame
 
 import player
+import cover
 
 class Chronicle:
     def __init__(self):
@@ -14,13 +17,28 @@ class Chronicle:
         self.dt = 0
 
         self.object_group = pygame.sprite.Group()
+        self.cover_group = pygame.sprite.Group()
 
         self.player = player.Player(
             self.object_group, 
-            self._load_animations(5, "./images/player.png"),
+            self._load_animations("./images/player.png", True, 5),
             self.SCREEN_WIDTH,
             self.SCREEN_HEIGHT,
         )
+        
+        self.cover_sprites = [
+            "./images/books.png",
+            "./images/blob.png",
+            "./images/artifact.png"
+        ]
+
+        for _ in range(4):
+            cover.Cover(
+                (self.object_group, self.cover_group),
+                self._load_animations(random.choice(self.cover_sprites), False),
+                random.choice([True, False]),
+                self.SCREEN_HEIGHT
+            )
 
     def run(self):
         self.update()
@@ -54,7 +72,10 @@ class Chronicle:
                 self.running = False
 
 
-    def _load_animations(self, frame_count, path):
+    def _load_animations(self, path, is_anim, frame_count=0):
+        if not is_anim:
+            return pygame.image.load(path)
+
         spritesheet = pygame.image.load(path).convert_alpha()
 
         frame_length = spritesheet.get_width() / frame_count
