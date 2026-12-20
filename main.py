@@ -12,6 +12,14 @@ class Chronicle:
         self.running = True
         self.dt = 0
 
+        self.object_group = pygame.sprite.Group()
+
+        self.player = player.Player(
+            self.object_group, 
+            self._load_animations(5, "./images/player.png"),
+            self.SCREEN_WIDTH,
+            self.SCREEN_HEIGHT,
+        )
 
     def run(self):
         self.update()
@@ -22,18 +30,19 @@ class Chronicle:
 
 
     def update(self):
-
         while self.running:
             self.dt = self.clock.tick() / 1000
 
             self._check_events()
+
+            self.object_group.update(self.dt)
 
             self.draw()
 
     def draw(self):
         self.screen.fill("white")
 
-
+        self.object_group.draw(self.screen)
 
         pygame.display.flip()
 
@@ -42,6 +51,26 @@ class Chronicle:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+
+
+    def _load_animations(self, frame_count, path):
+        spritesheet = pygame.image.load(path).convert_alpha()
+
+        frame_length = spritesheet.get_width() / frame_count
+
+        frame_height = spritesheet.get_height()
+
+        current_frame = 0
+
+        frames = []
+
+        for i in range(frame_count):
+            frame = spritesheet.subsurface(
+                pygame.FRect(current_frame + i * frame_length, frame_height, frame_length, frame_height)
+            )
+            frames.append(frame)
+
+        return frames
 
 
 if __name__ == "__main__":

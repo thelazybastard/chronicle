@@ -28,5 +28,5 @@ class Player(pygame.sprite.Sprite):
         self.speed = 300
 
 
-    def update(self):
+    def update(self, dt):
         pass
