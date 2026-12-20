@@ -3,11 +3,8 @@ import enum
 import pygame
 
 class PlayerState(enum.Enum):
-    IDLE = 0
     MOVING_LEFT = 1
     MOVING_RIGHT = 2
-    MOVING_UP = 3
-    MOVING_DOWN = 4
 
 class Player(pygame.sprite.Sprite):
     def __init__(self, groups, frames, screen_width, screen_height):
@@ -24,13 +21,15 @@ class Player(pygame.sprite.Sprite):
         self.is_alive = True
         self.damage = 0
         self.xstate = PlayerState.MOVING_RIGHT
-        self.ystate = PlayerState.IDLE
 
         self.speed = 300
+        self.direction = pygame.Vector2(0,0)
 
 
     def update(self, dt):
         self._play_animation(dt)
+
+        self._player_movement(dt)
 
 
     def _play_animation(self, dt):
@@ -51,5 +50,16 @@ class Player(pygame.sprite.Sprite):
             if self.rect is not None:
                 self.rect = self.image.get_frect(center = self.rect.center)
             self.mask = pygame.mask.from_surface(self.image)
+
+
+    def _player_movement(self, dt):
+        keys = pygame.key.get_pressed()
+
+        self.direction += (int(keys[pygame.K_d]) - int(keys[pygame.K_a]), int(keys[pygame.K_s]) - int(keys[pygame.K_w]))
+        self.direction = self.direction.normalize() if self.direction else self.direction
+        print(self.direction)
+
+        if self.rect is not None:
+            self.rect.center += self.direction * self.speed * dt
 
 

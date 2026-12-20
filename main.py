@@ -69,6 +69,7 @@ class Chronicle:
                 pygame.FRect(current_frame + i * frame_length, 0, frame_length, frame_height)
             )
             frames.append(frame)
+            
 
         return frames
 
