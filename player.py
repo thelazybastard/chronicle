@@ -55,9 +55,12 @@ class Player(pygame.sprite.Sprite):
     def _player_movement(self, dt):
         keys = pygame.key.get_pressed()
 
-        self.direction += (int(keys[pygame.K_d]) - int(keys[pygame.K_a]), int(keys[pygame.K_s]) - int(keys[pygame.K_w]))
+        self.direction.x = int(keys[pygame.K_d]) - int(keys[pygame.K_a])
+        self.direction.y = int(keys[pygame.K_s]) - int(keys[pygame.K_w])
         self.direction = self.direction.normalize() if self.direction else self.direction
-        print(self.direction)
+
+        # if not int(self.direction.x):
+        #     self.xstate = PlayerState.MOVING_LEFT
 
         if self.rect is not None:
             self.rect.center += self.direction * self.speed * dt

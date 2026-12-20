@@ -61,6 +61,7 @@ class Chronicle:
         frame_height = spritesheet.get_height()
 
         current_frame = 0
+        
 
         frames = []
 
