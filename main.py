@@ -4,6 +4,7 @@ import pygame
 
 import player
 import cover
+import librarian
 
 class Chronicle:
     def __init__(self):
@@ -18,6 +19,7 @@ class Chronicle:
 
         self.object_group = pygame.sprite.Group()
         self.cover_group = pygame.sprite.Group()
+        self.librarian_group = pygame.sprite.Group()
 
         self.player = player.Player(
             self.object_group, 
@@ -39,6 +41,24 @@ class Chronicle:
                 random.choice([True, False]),
                 self.SCREEN_HEIGHT
             )
+
+        librarian_1 = librarian.Librarian(
+            self.librarian_group,
+            self._load_animations("./images/librarian.png", True, 5),
+            self.SCREEN_WIDTH,
+            self.SCREEN_HEIGHT,
+            self.player,
+        )
+
+        librarian_2 = librarian.Librarian(
+            self.librarian_group,
+            self._load_animations("./images/librarian.png", True, 5),
+            self.SCREEN_WIDTH,
+            self.SCREEN_HEIGHT,
+            self.player,
+        )
+
+        boss = librarian_1 + librarian_2
 
     def run(self):
         self.update()
