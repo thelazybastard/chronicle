@@ -37,6 +37,10 @@ class Librarian(pygame.sprite.Sprite):
         self.direction_y = 1
         self.speed = 300
 
+        self.new_dir = pygame.Vector2(0,0)
+
+        self.facing_left = True
+
 
     def __add__(self, other):
         new_frames = []
@@ -63,10 +67,20 @@ class Librarian(pygame.sprite.Sprite):
 
         
     def _animation(self, dt):
-        if self.frame_index >= len(self.frames):
+        if self.frame_index > len(self.frames) - 1:
             self.frame_index = 0
 
-        self.image = self.frames[int(self.frame_index + (self.animation_speed * dt))]
+        self.frame_index += self.animation_speed * dt
+
+        if self.new_dir.x < 0:
+            self.facing_left = True
+        else:
+            self.facing_left = False
+
+        if self.facing_left:
+            self.image = self.frames[int(self.frame_index)]
+        else:
+            self.image = pygame.transform.flip(self.frames[int(self.frame_index)], True, False)
 
 
     def _movement(self, dt):
@@ -83,15 +97,15 @@ class Librarian(pygame.sprite.Sprite):
                         self.direction_y *= -1
             case LibrarianState.CHASE:
                 if self.rect is not None:
-                    new_dir = pygame.Vector2(
+                    self.new_dir = pygame.Vector2(
                         self.player.rect.x - self.rect.x,
                         self.player.rect.y - self.rect.y,
                     )
 
-                    new_dir.normalize()
+                    self.new_dir.normalize()
 
-                    self.rect.x += new_dir.x * dt
-                    self.rect.y += new_dir.y * dt
+                    self.rect.x += self.new_dir.x * dt
+                    self.rect.y += self.new_dir.y * dt
             case LibrarianState.BOSS:
                 # TODO: IMPLEMENT BOSS FIGHT
                 pass

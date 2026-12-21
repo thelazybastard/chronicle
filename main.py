@@ -26,7 +26,7 @@ class Chronicle:
         self.cover_group = pygame.sprite.Group()
         self.librarian_group = pygame.sprite.Group()
 
-        self.state = GameState.REGULAR_LEVEL
+        self.state = GameState.FINAL_LEVEL
 
         self.player = player.Player(
             self.object_group, 
