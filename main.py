@@ -7,9 +7,12 @@ import cover
 import librarian
 
 class GameState(enum.Enum):
-    REGULAR_LEVEL = 0
-    FINAL_LEVEL = 1
-    BOSS = 2
+    START_MENU = 0
+    REGULAR_LEVEL = 1
+    FINAL_LEVEL = 2
+    BOSS = 3
+    DEATH = 4
+    VICTORY = 5
 
 class Chronicle:
     def __init__(self):
@@ -27,6 +30,8 @@ class Chronicle:
         self.librarian_group = pygame.sprite.Group()
 
         self.state = GameState.FINAL_LEVEL
+
+        self.level = 0
 
         self.player = player.Player(
             self.object_group, 
@@ -86,6 +91,10 @@ class Chronicle:
 
             self._check_events()
 
+            self._check_level()
+
+            self._advance_level()
+
             self.object_group.update(self.dt)
 
             self.draw()
@@ -127,6 +136,20 @@ class Chronicle:
             
 
         return frames
+
+
+    def _advance_level(self):
+        if self.player.rect is not None:
+            if self.player.rect.left > self.SCREEN_WIDTH:
+                self.level += 1
+
+
+    def _check_level(self):
+        if self.level == 10:
+            self.state = GameState.FINAL_LEVEL
+        elif self.level == 11:
+            self.state = GameState.BOSS
+
 
 
 if __name__ == "__main__":
