@@ -58,6 +58,7 @@ class Librarian(pygame.sprite.Sprite):
 
     def update(self, dt):
         self._animation(dt)
+        self._detect_player()
         self._movement(dt)
 
         
@@ -72,7 +73,7 @@ class Librarian(pygame.sprite.Sprite):
         if self.rect is not None:
             if self.rect.top < 0 or self.rect.bottom > self.screen_height or self.rect.left < 0 or self.rect.right > self.screen_width:
                 self.rect.center = (30, self.screen_width - 280)
-
+        
         match self.state:
             case LibrarianState.IDLE:
                 if self.rect is not None:
@@ -81,8 +82,16 @@ class Librarian(pygame.sprite.Sprite):
                     if self.rect.bottom >= self.screen_height - 50 or self.rect.top <= 0 + 50:
                         self.direction_y *= -1
             case LibrarianState.CHASE:
-                # TODO: IMPLEMENT CHASE MECHANIC
-                pass
+                if self.rect is not None:
+                    new_dir = pygame.Vector2(
+                        self.player.rect.x - self.rect.x,
+                        self.player.rect.y - self.rect.y,
+                    )
+
+                    new_dir.normalize()
+
+                    self.rect.x += new_dir.x * dt
+                    self.rect.y += new_dir.y * dt
             case LibrarianState.BOSS:
                 # TODO: IMPLEMENT BOSS FIGHT
                 pass
