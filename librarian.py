@@ -69,13 +69,17 @@ class Librarian(pygame.sprite.Sprite):
 
 
     def _movement(self, dt):
+        if self.rect is not None:
+            if self.rect.centery < 0 or self.rect.centery > self.screen_height or self.rect.centerx < 0 or self.rect.centerx > self.screen_width:
+                self.rect.center = (30, self.screen_width - 280)
+
         match self.state:
             case LibrarianState.IDLE:
                 if self.rect is not None:
                     self.rect.centery += self.speed * self.direction_y * dt
 
                     if self.rect.bottom >= self.screen_height or self.rect.top <= 0:
-                        self.direction *= -1
+                        self.direction_y *= -1
             case LibrarianState.CHASE:
                 # TODO: IMPLEMENT CHASE MECHANIC
                 pass

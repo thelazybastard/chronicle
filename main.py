@@ -1,10 +1,15 @@
-import random
+import enum
 
 import pygame
 
 import player
 import cover
 import librarian
+
+class GameState(enum.Enum):
+    REGULAR_LEVEL = 0
+    FINAL_LEVEL = 1
+    BOSS = 2
 
 class Chronicle:
     def __init__(self):
@@ -21,6 +26,8 @@ class Chronicle:
         self.cover_group = pygame.sprite.Group()
         self.librarian_group = pygame.sprite.Group()
 
+        self.state = GameState.REGULAR_LEVEL
+
         self.player = player.Player(
             self.object_group, 
             self._load_animations("./images/player.png", True, 5),
@@ -28,37 +35,40 @@ class Chronicle:
             self.SCREEN_HEIGHT,
         )
         
-        self.cover_sprites = [
-            "./images/books.png",
-            "./images/blob.png",
-            "./images/artifact.png"
-        ]
+        # self.cover_sprites = [
+        #     "./images/books.png",
+        #     "./images/blob.png",
+        #     "./images/artifact.png"
+        # ]
 
-        for _ in range(4):
-            cover.Cover(
-                (self.object_group, self.cover_group),
-                self._load_animations(random.choice(self.cover_sprites), False),
-                random.choice([True, False]),
-                self.SCREEN_HEIGHT
+        # for _ in range(4):
+        #     cover.Cover(
+        #         (self.object_group, self.cover_group),
+        #         self._load_animations(random.choice(self.cover_sprites), False),
+        #         random.choice([True, False]),
+        #         self.SCREEN_HEIGHT
+        #     )
+
+        self.librarian_1 = librarian.Librarian(
+            (self.object_group, self.librarian_group),
+            self._load_animations("./images/player.png", True, 5),
+            self.SCREEN_WIDTH,
+            self.SCREEN_HEIGHT,
+            self.player,
+        )
+
+        if self.state == GameState.FINAL_LEVEL:
+            self.librarian_2 = librarian.Librarian(
+                (self.object_group, self.librarian_group),
+                self._load_animations("./images/player.png", True, 5),
+                self.SCREEN_WIDTH,
+                self.SCREEN_HEIGHT,
+                self.player,
             )
 
-        librarian_1 = librarian.Librarian(
-            self.librarian_group,
-            self._load_animations("./images/librarian.png", True, 5),
-            self.SCREEN_WIDTH,
-            self.SCREEN_HEIGHT,
-            self.player,
-        )
-
-        librarian_2 = librarian.Librarian(
-            self.librarian_group,
-            self._load_animations("./images/librarian.png", True, 5),
-            self.SCREEN_WIDTH,
-            self.SCREEN_HEIGHT,
-            self.player,
-        )
-
-        boss = librarian_1 + librarian_2
+        if self.state == GameState.BOSS:
+            if self.librarian_2 is not None:
+                self.boss = self.librarian_1 + self.librarian_2
 
     def run(self):
         self.update()
