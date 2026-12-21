@@ -29,7 +29,7 @@ class Chronicle:
         self.cover_group = pygame.sprite.Group()
         self.librarian_group = pygame.sprite.Group()
 
-        self.state = GameState.FINAL_LEVEL
+        self.state = GameState.REGULAR_LEVEL
 
         self.level = 0
 
@@ -40,6 +40,13 @@ class Chronicle:
             self.SCREEN_HEIGHT,
         )
 
+        self.music = {
+            "regular": pygame.mixer.Sound("./music/regular_level.wav"),
+        }
+
+        self.current_music = "regular"
+
+        self.play_music = self.music[self.current_music].play()
 
         # TODO: UNCOMMENT ONCE SPRITES EXIST    
         # self.cover_sprites = [
@@ -149,6 +156,22 @@ class Chronicle:
             self.state = GameState.FINAL_LEVEL
         elif self.level == 11:
             self.state = GameState.BOSS
+
+
+    def _play_music(self):
+        match self.state:
+            case GameState.START_MENU:
+                pass
+            case GameState.REGULAR_LEVEL:
+                self.play_music = self.music[self.current_music].play()
+            case GameState.FINAL_LEVEL:
+                pass
+            case GameState.BOSS:
+                pass
+            case GameState.DEATH:
+                pass
+            case GameState.VICTORY:
+                pass
 
 
 
