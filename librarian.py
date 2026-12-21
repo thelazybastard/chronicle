@@ -39,9 +39,13 @@ class Librarian(pygame.sprite.Sprite):
 
 
     def __add__(self, other):
+        new_frames = []
+        for frame in self.frames:
+            new_frames.append(pygame.transform.scale2x(frame))
+
         boss = Librarian(
             self.groups_list,
-            self.frames,
+            new_frames,
             self.screen_width,
             self.screen_height,
             self.player
@@ -65,15 +69,19 @@ class Librarian(pygame.sprite.Sprite):
 
 
     def _movement(self, dt):
-        if self.state == LibrarianState.IDLE:
-            if self.rect is not None:
-                self.rect.centery += self.speed * self.direction_y * dt
+        match self.state:
+            case LibrarianState.IDLE:
+                if self.rect is not None:
+                    self.rect.centery += self.speed * self.direction_y * dt
 
-                if self.rect.bottom >= self.screen_height or self.rect.top <= 0:
-                    self.direction *= -1
-        elif self.state == LibrarianState.CHASE:
-            # TODO: IMPLEMENT CHASE MECHANIC
-            pass
+                    if self.rect.bottom >= self.screen_height or self.rect.top <= 0:
+                        self.direction *= -1
+            case LibrarianState.CHASE:
+                # TODO: IMPLEMENT CHASE MECHANIC
+                pass
+            case LibrarianState.BOSS:
+                # TODO: IMPLEMENT BOSS FIGHT
+                pass
 
 
     def _detect_player(self):
