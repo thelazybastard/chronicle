@@ -34,7 +34,9 @@ class Chronicle:
             self.SCREEN_WIDTH,
             self.SCREEN_HEIGHT,
         )
-        
+
+
+        # TODO: UNCOMMENT ONCE SPRITES EXIST    
         # self.cover_sprites = [
         #     "./images/books.png",
         #     "./images/blob.png",
