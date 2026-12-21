@@ -17,7 +17,6 @@ class Player(pygame.sprite.Sprite):
         self.rect = self.image.get_frect(center = (screen_width / 2, screen_height / 2))
         self.mask = pygame.mask.from_surface(self.image)
 
-        self.health = 100
         self.is_alive = True
         self.damage = 0
         self.xstate = PlayerState.MOVING_RIGHT
