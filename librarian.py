@@ -57,6 +57,9 @@ class Librarian(pygame.sprite.Sprite):
 
         boss.state = LibrarianState.BOSS
 
+        self.kill()
+        other.kill()
+
         return boss
 
 
@@ -102,7 +105,7 @@ class Librarian(pygame.sprite.Sprite):
                         self.player.rect.y - self.rect.y,
                     )
 
-                    self.new_dir.normalize()
+                    self.new_dir = self.new_dir.normalize() if self.new_dir else self.new_dir
 
                     self.rect.x += self.new_dir.x * dt
                     self.rect.y += self.new_dir.y * dt
