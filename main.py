@@ -9,10 +9,8 @@ import librarian
 class GameState(enum.Enum):
     START_MENU = 0
     REGULAR_LEVEL = 1
-    FINAL_LEVEL = 2
-    BOSS = 3
-    DEATH = 4
-    VICTORY = 5
+    DEATH = 3
+    VICTORY = 4
 
 class Chronicle:
     def __init__(self):
@@ -48,6 +46,10 @@ class Chronicle:
 
         self.play_music = self.music[self.current_music].play()
 
+        self.enemies_left = 5
+
+        self.mouse = False
+
         # TODO: UNCOMMENT ONCE SPRITES EXIST    
         # self.cover_sprites = [
         #     "./images/books.png",
@@ -63,30 +65,18 @@ class Chronicle:
         #         self.SCREEN_HEIGHT
         #     )
 
-        self.librarian_1 = librarian.Librarian(
+        self.mouse_pos = pygame.mouse.get_pos()
+
+        self.librarian_obj = self._create_lib()
+
+    def _create_lib(self):
+        return librarian.Librarian(
             (self.object_group, self.librarian_group),
             self._load_animations("./images/player.png", True, 5),
             self.SCREEN_WIDTH,
             self.SCREEN_HEIGHT,
             self.player,
         )
-
-        if self.state == GameState.FINAL_LEVEL:
-            self.librarian_2 = librarian.Librarian(
-                (self.object_group, self.librarian_group),
-                self._load_animations("./images/player.png", True, 5),
-                self.SCREEN_WIDTH,
-                self.SCREEN_HEIGHT,
-                self.player,
-            )
-
-        if self.state == GameState.BOSS:
-            if self.librarian_2 is not None:
-                self.boss = self.librarian_1 + self.librarian_2
-                self.boss.state = librarian.LibrarianState.BOSS
-                if self.boss.rect is not None:
-                    self.boss.rect.center = (self.SCREEN_WIDTH - 300, self.SCREEN_HEIGHT / 2)
-                self.boss.speed = 1000
 
     def run(self):
         self.update()
@@ -102,13 +92,17 @@ class Chronicle:
 
             self._check_events()
 
-            self._check_level()
-
-            self._advance_level()
-
             self.object_group.update(self.dt)
 
+            self.mouse_pos = pygame.mouse.get_pos()
+
+            self._check_collision()
+
+            if self.enemies_left == 0:
+                self.running = False
+
             self.draw()
+            
 
     def draw(self):
         self.screen.fill("white")
@@ -125,6 +119,8 @@ class Chronicle:
             if event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_q:
                     self.running = False
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                self.mouse = True
 
 
     def _load_animations(self, path, is_anim, frame_count=0):
@@ -152,34 +148,25 @@ class Chronicle:
         return frames
 
 
-    def _advance_level(self):
-        if self.player.rect is not None:
-            if self.player.rect.left > self.SCREEN_WIDTH:
-                self.level += 1
-
-
-    def _check_level(self):
-        if self.level == 10:
-            self.state = GameState.FINAL_LEVEL
-        elif self.level == 11:
-            self.state = GameState.BOSS
-
-
     def _play_music(self):
         match self.state:
             case GameState.START_MENU:
                 pass
             case GameState.REGULAR_LEVEL:
                 self.play_music = self.music[self.current_music].play()
-            case GameState.FINAL_LEVEL:
-                pass
-            case GameState.BOSS:
-                pass
             case GameState.DEATH:
                 pass
             case GameState.VICTORY:
                 pass
 
+
+    def _check_collision(self):
+        if self.mouse_pos[0] > self.librarian_obj.rect.left and self.mouse_pos[0] < self.librarian_obj.rect.right and self.mouse_pos[0] > self.librarian_obj.rect.top and self.mouse_pos[0] < self.librarian_obj.rect.bottom:
+            if self.mouse:
+                self.librarian_obj.kill()
+                self.librarian_obj = self._create_lib()
+                self.enemies_left -= 1
+                self.mouse = False
 
 
 if __name__ == "__main__":

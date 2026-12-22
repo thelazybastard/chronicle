@@ -21,7 +21,7 @@ class Librarian(pygame.sprite.Sprite):
         self.groups_list = groups
 
         self.image = self.frames[self.frame_index]
-        self.rect = self.image.get_frect(center = (self.screen_width - 200, random.randint(20, self.screen_height - 20)))
+        self.rect = self.image.get_frect()
         self.mask = pygame.mask.from_surface(self.image)
 
         self.invert_timeframe = pygame.time.get_ticks()
@@ -92,11 +92,7 @@ class Librarian(pygame.sprite.Sprite):
         
         match self.state:
             case LibrarianState.IDLE:
-                if self.rect is not None:
-                    self.rect.centery += self.speed * self.direction_y * dt
-
-                    if self.rect.bottom >= self.screen_height - 50 or self.rect.top <= 0 + 50:
-                        self.direction_y *= -1
+                self.state = LibrarianState.CHASE
             case LibrarianState.CHASE:
                 if self.rect is not None:
                     self.new_dir = pygame.Vector2(
