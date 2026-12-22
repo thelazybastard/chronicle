@@ -35,8 +35,7 @@ class Librarian(pygame.sprite.Sprite):
         self.detection_range_y = 10
 
         self.direction_y = 1
-        self.speed = 300
-
+        self.speed = 200
         self.new_dir = pygame.Vector2(0,0)
 
         self.facing_left = True
@@ -105,13 +104,12 @@ class Librarian(pygame.sprite.Sprite):
                         self.player.rect.y - self.rect.y,
                     )
 
-                    self.new_dir = self.new_dir.normalize() if self.new_dir else self.new_dir
+                    self.new_dir.normalize()
 
                     self.rect.x += self.new_dir.x * dt
                     self.rect.y += self.new_dir.y * dt
             case LibrarianState.BOSS:
-                # TODO: IMPLEMENT BOSS FIGHT
-                pass
+                self.state = LibrarianState.CHASE
 
 
     def _detect_player(self):

@@ -83,6 +83,10 @@ class Chronicle:
         if self.state == GameState.BOSS:
             if self.librarian_2 is not None:
                 self.boss = self.librarian_1 + self.librarian_2
+                self.boss.state = librarian.LibrarianState.BOSS
+                if self.boss.rect is not None:
+                    self.boss.rect.center = (self.SCREEN_WIDTH - 300, self.SCREEN_HEIGHT / 2)
+                self.boss.speed = 1000
 
     def run(self):
         self.update()
@@ -118,6 +122,9 @@ class Chronicle:
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 self.running = False
+            if event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_q:
+                    self.running = False
 
 
     def _load_animations(self, path, is_anim, frame_count=0):
