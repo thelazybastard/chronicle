@@ -24,9 +24,14 @@ class Player(pygame.sprite.Sprite):
         self.speed = 300
         self.direction = pygame.Vector2(0,0)
 
+        self.screen_width = screen_width
+        self.screen_height = screen_height
+
 
     def update(self, dt):
         self._play_animation(dt)
+
+        self._check_bounds()
 
         self._player_movement(dt)
 
@@ -65,5 +70,15 @@ class Player(pygame.sprite.Sprite):
 
         if self.rect is not None:
             self.rect.center += self.direction * self.speed * dt
+
+    def _check_bounds(self):
+        if self.rect.right >= self.screen_width - 5:
+            self.rect.right = self.screen_width - 5
+        if self.rect.left <= 5:
+            self.rect.left = 5
+        if self.rect.top <= 5:
+            self.rect.top = 5
+        if self.rect.bottom >= self.screen_height - 5:
+            self.rect.bottom = self.screen_height - 5
 
 
